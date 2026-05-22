@@ -111,13 +111,25 @@ export default function Scanner() {
       if (!videoRef.current) return;
 
       try {
-        controls = await codeReader.decodeFromVideoDevice(
-          undefined,
+        controls = await codeReader.decodeFromConstraints(
+          {
+            video: {
+              facingMode: 'environment',
+              width: { ideal: 1280 },
+              height: { ideal: 720 },
+            },
+          },
           videoRef.current,
           async (result: Result | undefined) => {
             if (result && scanningRef.current) {
-              const token = result.getText();
-              await processCheckin(token);
+              const rawText = result.getText().trim();
+
+              if (!rawText || rawText.length < 20) {
+                console.log('QR leído pero no parece token válido:', rawText);
+                return;
+              }
+
+              await processCheckin(rawText);
             }
           }
         );

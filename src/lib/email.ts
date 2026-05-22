@@ -20,9 +20,10 @@ export async function sendTicketEmail({
 
   const qrBuffer = await QRCode.toBuffer(token, {
     width: 400,
+    margin: 3,
     color: {
-      dark: '#c9a84c',
-      light: '#111118',
+      dark: '#000000',
+      light: '#ffffff',
     },
     errorCorrectionLevel: 'H',
   });

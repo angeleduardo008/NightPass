@@ -19,10 +19,11 @@ export default function QRTicket({ token, nombre, email }: QRTicketProps) {
       if (!token) return;
 
       const qr = await QRCode.toDataURL(token, {
-        width: 300,
+        width: 320,
+        margin: 3,
         color: {
-          dark: '#c9a84c',
-          light: '#111118',
+          dark: '#000000',
+          light: '#ffffff',
         },
         errorCorrectionLevel: 'H',
       });
